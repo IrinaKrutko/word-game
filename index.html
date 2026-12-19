@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Слово дня — угадай слово из 5 букв</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>СЛОВО ДНЯ</h1>
+      <div class="stats-mini">
+        <span>Побед: <b id="stat-wins">0</b></span>
+        <span>Серия: <b id="stat-streak">0</b></span>
+      </div>
+    </header>
+
+    <div class="theme" id="theme">Тема: —</div>
+
+    <div class="hints">
+      <div class="hint" id="hint-1">Подсказка 1 откроется после 2-й попытки</div>
+      <div class="hint" id="hint-2">Подсказка 2 откроется после 4-й попытки</div>
+    </div>
+
+    <main class="board" id="board"></main>
+
+    <div class="keyboard" id="keyboard"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-content">
+        <h2 id="modal-title">Победа!</h2>
+        <p id="modal-text"></p>
+        <button id="modal-btn">Играть снова</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
