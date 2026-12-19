@@ -3,37 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Слово дня — угадай слово из 5 букв</title>
+  <title>5букв — угадай слово из 5 букв</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-orbs">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
   <div class="app">
-    <header class="header">
-      <h1>СЛОВО ДНЯ</h1>
-      <div class="stats-mini">
-        <span>Побед: <b id="stat-wins">0</b></span>
-        <span>Серия: <b id="stat-streak">0</b></span>
+    <header class="header glass">
+      <div>
+        <h1>5БУКВ</h1>
+        <div class="theme" id="theme">Тема: —</div>
+      </div>
+      <div class="header-right">
+        <div class="stats-mini">
+          <span>Побед: <b id="stat-wins">0</b></span>
+          <span>Серия: <b id="stat-streak">0</b></span>
+        </div>
+        <div class="header-buttons">
+          <button class="icon-btn" id="sound-btn" title="Звук">🔊</button>
+          <button class="icon-btn" id="menu-btn" title="История">☰</button>
+        </div>
       </div>
     </header>
 
-    <div class="theme" id="theme">Тема: —</div>
-
     <div class="hints">
-      <div class="hint" id="hint-1">Подсказка 1 откроется после 2-й попытки</div>
-      <div class="hint" id="hint-2">Подсказка 2 откроется после 4-й попытки</div>
+      <div class="hint glass" id="hint-1">Подсказка 1 откроется после 2-й попытки</div>
+      <div class="hint glass" id="hint-2">Подсказка 2 откроется после 4-й попытки</div>
     </div>
 
     <main class="board" id="board"></main>
 
-    <div class="keyboard" id="keyboard"></div>
+    <div class="keyboard glass" id="keyboard"></div>
 
     <div class="toast" id="toast"></div>
 
+    <canvas class="confetti" id="confetti"></canvas>
+
+    <!-- Модалка результата -->
     <div class="modal hidden" id="modal">
-      <div class="modal-content">
+      <div class="modal-content glass">
         <h2 id="modal-title">Победа!</h2>
         <p id="modal-text"></p>
         <button id="modal-btn">Играть снова</button>
+      </div>
+    </div>
+
+    <!-- Модалка истории -->
+    <div class="modal hidden" id="history-modal">
+      <div class="modal-content glass history-content">
+        <h2>История</h2>
+        <div class="history-list" id="history-list"></div>
+        <button id="history-close-btn">Закрыть</button>
       </div>
     </div>
   </div>
