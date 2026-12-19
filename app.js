@@ -180,7 +180,10 @@
     const btn = document.createElement("button");
     btn.className = "key" + (extraClass ? " " + extraClass : "");
     btn.dataset.key = label;
-    btn.textContent = label === "BACKSPACE" ? "⌫" : label;
+    btn.textContent =
+      label === "BACKSPACE" ? "⌫" :
+      label === "ENTER" ? "OK" :
+      label;
     btn.addEventListener("click", () => handleKey(label));
     return btn;
   }

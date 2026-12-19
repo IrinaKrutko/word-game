@@ -208,7 +208,13 @@ body {
 }
 .key:hover { background: rgba(255,255,255,0.16); }
 .key:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.35); }
-.key.wide { max-width: 70px; font-size: 0.72rem; }
+.key.wide {
+  max-width: 70px;
+  font-size: 0.62rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
 
 .key.correct { background: linear-gradient(135deg,#2ecc71,#27ae60); color:#05210f; box-shadow: 0 3px 0 #1e8449; }
 .key.present { background: linear-gradient(135deg,#f1c40f,#d4a90a); color:#2b2100; box-shadow: 0 3px 0 #a8870a; }
@@ -349,11 +355,76 @@ body {
 }
 
 @media (max-width: 430px) {
-  body { padding: 10px; }
-  .tile { font-size: 1.3rem; border-radius: 10px; }
-  .row { gap: 7px; }
-  .board { gap: 7px; }
-  .key { padding: 11px 0; min-width: 25px; font-size: 0.78rem; }
-  .header h1 { font-size: 1.15rem; letter-spacing: 2px; }
-  .hint { font-size: 0.76rem; }
+  body { padding: 6px; }
+  .app { gap: 8px; }
+
+  .header { padding: 10px 12px; }
+  .header h1 { font-size: 1.05rem; letter-spacing: 2px; }
+  .theme { font-size: 0.72rem; }
+  .stats-mini { font-size: 0.7rem; gap: 8px; }
+  .icon-btn { padding: 5px 8px; font-size: 0.9rem; }
+
+  .hints { gap: 6px; }
+  .hint { font-size: 0.72rem; padding: 7px 10px; min-height: 34px; }
+
+  .board { gap: 6px; max-width: 300px; margin: 0 auto; }
+  .row { gap: 6px; }
+  .tile { font-size: 1.15rem; border-radius: 8px; }
+
+  .keyboard { padding: 8px 6px; gap: 6px; }
+  .kb-row { gap: 4px; }
+  .key {
+    padding: 10px 0;
+    min-width: 22px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+  }
+  .key.wide {
+    max-width: 62px;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Очень узкие экраны (iPhone SE и т.п.) */
+@media (max-width: 430px) {
+  body { padding: 6px; }
+  .app { gap: 8px; }
+
+  .header { padding: 10px 12px; }
+  .header h1 { font-size: 1.05rem; letter-spacing: 2px; }
+  .theme { font-size: 0.72rem; }
+  .stats-mini { font-size: 0.7rem; gap: 8px; }
+  .icon-btn { padding: 5px 8px; font-size: 0.9rem; }
+
+  .hints { gap: 6px; }
+  .hint { font-size: 0.72rem; padding: 7px 10px; min-height: 34px; }
+
+  .board { gap: 6px; max-width: 300px; margin: 0 auto; }
+  .row { gap: 6px; }
+  .tile { font-size: 1.15rem; border-radius: 8px; }
+
+  .keyboard { padding: 8px 6px; gap: 6px; }
+  .kb-row { gap: 4px; }
+  .key {
+    padding: 10px 0;
+    min-width: 22px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+  }
+  .key.wide {
+    max-width: 62px;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Очень узкие экраны (iPhone SE и т.п.) */
+@media (max-width: 360px) {
+  .key { min-width: 20px; padding: 9px 0; font-size: 0.66rem; }
+  .key.wide { max-width: 54px; font-size: 0.55rem; }
+  .tile { font-size: 1rem; }
+  .board { max-width: 260px; }
 }
